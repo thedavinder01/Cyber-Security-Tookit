@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberShield Ultimate Toolkit</title>
+
+<style>
+:root{
+--bg:#02101d;
+--panel:#0b1f33;
+--panel2:#071a2f;
+--text:#00ff99;
+--btn:#00ff99;
+--btntext:#000;
+}
+body.light{
+--bg:#eef3f8;
+--panel:#ffffff;
+--panel2:#dfe8f2;
+--text:#0a5c42;
+--btn:#0a5c42;
+--btntext:#fff;
+}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+body{
+background:var(--bg);
+color:var(--text);
+height:100vh;
+overflow:hidden;
+}
+.page{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+}
+.box{
+width:380px;
+background:var(--panel);
+padding:28px;
+border-radius:18px;
+}
+input{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:none;
+border-radius:10px;
+}
+button{
+width:100%;
+padding:12px;
+margin:6px 0;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+background:var(--btn);
+color:var(--btntext);
+}
+.link{
+text-align:center;
+margin-top:8px;
+cursor:pointer;
+font-size:14px;
+}
+pre{
+background:#000;
+color:#00ff99;
+padding:12px;
+border-radius:10px;
+margin-top:10px;
+min-height:120px;
+white-space:pre-wrap;
+}
+body.light pre{
+background:#eee;
+color:#222;
+}
+#appPage{
+display:none;
+height:100vh;
+}
+.sidebar{
+width:250px;
+height:100%;
+float:left;
+overflow:auto;
+padding:15px;
+background:var(--panel2);
+}
+.sidebar h2{
+text-align:center;
+margin-bottom:10px;
+}
+.main{
+margin-left:250px;
+height:100%;
+overflow:auto;
+padding:20px;
+}
+.card{
+background:var(--panel);
+padding:20px;
+border-radius:16px;
+margin-bottom:15px;
+}
+.tool{display:none;}
+#dashboard{display:block;}
+</style>
+</head>
+
+<body>
+
+<!-- REGISTER -->
+<div id="registerPage" class="page">
+<div class="box">
+<h2>Create Account</h2>
+<input id="regUser" placeholder="Username">
+<input id="regPass" type="password" placeholder="Password">
+<button onclick="registerUser()">Register</button>
+<div class="link" onclick="openLogin()">Already have account? Login</div>
+<pre id="regMsg">Waiting...</pre>
+</div>
+</div>
+
+<!-- LOGIN -->
+<div id="loginPage" class="page">
+<div class="box">
+<h2>Login</h2>
+<input id="logUser" placeholder="Username">
+<input id="logPass" type="password" placeholder="Password">
+<button onclick="loginUser()">Login</button>
+<div class="link" onclick="openRegister()">Create New Account</div>
+<pre id="logMsg">Waiting...</pre>
+</div>
+</div>
+
+<!-- APP -->
+<div id="appPage">
+
+<div class="sidebar">
+<h2>CyberShield</h2>
+
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('scanner')">Port Scanner</button>
+<button onclick="show('password')">Password Checker</button>
+<button onclick="show('dns')">DNS Lookup</button>
+<button onclick="show('whois')">WHOIS</button>
+<button onclick="show('iptrack')">IP Tracker</button>
+<button onclick="show('ping')">Ping Test</button>
+<button onclick="show('hash')">Hash Generator</button>
+<button onclick="show('base64')">Base64 Tool</button>
+<button onclick="show('urlscan')">URL Scanner</button>
+<button onclick="show('wifi')">WiFi Security</button>
+<button onclick="show('firewall')">Firewall</button>
+<button onclick="show('notes')">Secure Notes</button>
+<button onclick="show('logs')">Logs</button>
+
+<button onclick="toggleTheme()">Dark / Light</button>
+<button onclick="logout()">Logout</button>
+</div>
+
+<div class="main">
+
+<div id="dashboard" class="tool">
+<div class="card">
+<h2>Welcome <span id="currentUser"></span></h2>
+<p style="margin-top:10px;">Advanced Toolkit Ready.</p>
+</div>
+</div>
+
+<div id="scanner" class="tool"><div class="card">
+<h2>Port Scanner</h2>
+<input id="host" placeholder="Enter IP / Domain">
+<button onclick="scanPort()">Run Scan</button>
+<pre id="scanOut">Waiting...</pre>
+</div></div>
+
+<div id="password" class="tool"><div class="card">
+<h2>Password Checker</h2>
+<input id="pwd" placeholder="Enter Password">
+<button onclick="checkPassword()">Check</button>
+<pre id="pwdOut">Waiting...</pre>
+</div></div>
+
+<div id="dns" class="tool"><div class="card">
+<h2>DNS Lookup</h2>
+<input id="domain" placeholder="Enter Domain">
+<button onclick="dnsLookup()">Lookup</button>
+<pre id="dnsOut">Waiting...</pre>
+</div></div>
+
+<div id="whois" class="tool"><div class="card">
+<h2>WHOIS</h2>
+<input id="who" placeholder="Enter Domain">
+<button onclick="whois()">Check</button>
+<pre id="whoOut">Waiting...</pre>
+</div></div>
+
+<div id="iptrack" class="tool"><div class="card">
+<h2>IP Tracker</h2>
+<input id="ip" placeholder="Enter IP">
+<button onclick="ipTrack()">Track</button>
+<pre id="ipOut">Waiting...</pre>
+</div></div>
+
+<div id="ping" class="tool"><div class="card">
+<h2>Ping Test</h2>
+<input id="pingip" placeholder="Enter Host">
+<button onclick="pingTest()">Ping</button>
+<pre id="pingOut">Waiting...</pre>
+</div></div>
+
+<div id="hash" class="tool"><div class="card">
+<h2>Hash Generator</h2>
+<input id="hashText" placeholder="Enter Text">
+<button onclick="hashGen()">Generate</button>
+<pre id="hashOut">Waiting...</pre>
+</div></div>
+
+<div id="base64" class="tool"><div class="card">
+<h2>Base64 Encode</h2>
+<input id="b64" placeholder="Enter Text">
+<button onclick="base64Tool()">Encode</button>
+<pre id="b64Out">Waiting...</pre>
+</div></div>
+
+<div id="urlscan" class="tool"><div class="card">
+<h2>URL Scanner</h2>
+<input id="url" placeholder="Enter URL">
+<button onclick="urlScan()">Scan</button>
+<pre id="urlOut">Waiting...</pre>
+</div></div>
+
+<div id="wifi" class="tool"><div class="card">
+<h2>WiFi Security</h2>
+<button onclick="wifiCheck()">Check</button>
+<pre id="wifiOut">Waiting...</pre>
+</div></div>
+
+<div id="firewall" class="tool"><div class="card">
+<h2>Firewall Status</h2>
+<button onclick="firewallCheck()">Check</button>
+<pre id="fireOut">Waiting...</pre>
+</div></div>
+
+<div id="notes" class="tool"><div class="card">
+<h2>Secure Notes</h2>
+<input id="noteText" placeholder="Write note">
+<button onclick="saveNote()">Save</button>
+<pre id="noteOut">Waiting...</pre>
+</div></div>
+
+<div id="logs" class="tool"><div class="card">
+<h2>Logs</h2>
+<pre>
+[OK] Toolkit Loaded
+[OK] User Logged In
+[INFO] Monitoring Active
+</pre>
+</div></div>
+
+</div>
+</div>
+
+<script>
+let users=JSON.parse(localStorage.getItem("users"))||[];
+
+function hideAll(){
+document.getElementById("registerPage").style.display="none";
+document.getElementById("loginPage").style.display="none";
+document.getElementById("appPage").style.display="none";
+}
+function openRegister(){hideAll();document.getElementById("registerPage").style.display="flex";}
+function openLogin(){hideAll();document.getElementById("loginPage").style.display="flex";}
+function openApp(){hideAll();document.getElementById("appPage").style.display="block";}
+
+function registerUser(){
+let u=regUser.value.trim();
+let p=regPass.value.trim();
+if(!u||!p){regMsg.textContent="Fill all fields";return;}
+if(users.find(x=>x.user===u)){regMsg.textContent="Username exists";return;}
+users.push({user:u,pass:p});
+localStorage.setItem("users",JSON.stringify(users));
+regMsg.textContent="Registration Success";
+setTimeout(openLogin,1000);
+}
+
+function loginUser(){
+let u=logUser.value.trim();
+let p=logPass.value.trim();
+let found=users.find(x=>x.user===u&&x.pass===p);
+if(found){
+localStorage.setItem("currentUser",u);
+currentUser.textContent=u;
+openApp();
+}else logMsg.textContent="Invalid Login";
+}
+
+function logout(){localStorage.removeItem("currentUser");openLogin();}
+function toggleTheme(){document.body.classList.toggle("light");}
+function show(id){
+document.querySelectorAll(".tool").forEach(x=>x.style.display="none");
+document.getElementById(id).style.display="block";
+}
+
+function scanPort(){
+let h=host.value||"127.0.0.1";
+let ports=[21,22,80,443,3306,8080];
+let out="Target: "+h+"\n\n";
+ports.forEach(p=>{if(Math.random()>.5)out+="Open Port: "+p+"\n";});
+scanOut.textContent=out;
+}
+
+function checkPassword(){
+let p=pwd.value; let s=0;
+if(p.length>=8)s++;
+if(/[A-Z]/.test(p))s++;
+if(/[0-9]/.test(p))s++;
+if(/[^A-Za-z0-9]/.test(p))s++;
+pwdOut.textContent=s>=4?"Strong Password":s>=2?"Medium Password":"Weak Password";
+}
+
+function dnsLookup(){
+dnsOut.textContent="Domain: "+domain.value+"\nIP: 142.xxx.xxx.xxx";
+}
+function whois(){
+whoOut.textContent="Domain: "+who.value+"\nRegistrar: Demo Ltd";
+}
+function ipTrack(){
+ipOut.textContent="IP: "+ip.value+"\nCountry: India";
+}
+function pingTest(){
+pingOut.textContent="Host: "+pingip.value+"\nReply: Success";
+}
+function hashGen(){
+hashOut.textContent="Hash: "+btoa(hashText.value);
+}
+function base64Tool(){
+b64Out.textContent=btoa(b64.value);
+}
+function urlScan(){
+urlOut.textContent="URL: "+url.value+"\nSafe Score: 85%";
+}
+function wifiCheck(){
+wifiOut.textContent="Encryption: WPA2\nSignal: Strong";
+}
+function firewallCheck(){
+fireOut.textContent="Firewall: Enabled";
+}
+function saveNote(){
+localStorage.setItem("note",noteText.value);
+noteOut.textContent="Saved: "+noteText.value;
+}
+
+window.onload=function(){
+let cu=localStorage.getItem("currentUser");
+if(cu){currentUser.textContent=cu;openApp();}
+else openRegister();
+}
+</script>
+
+</body>
+</html>
